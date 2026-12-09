@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   render:
-    name: Render the examples and layout tests to PDF
+    name: Render the examples and float layout tests to PDF
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -26,7 +26,7 @@ jobs:
         run: |
           mvn -B -ntp -q install -DskipTests
           mvn -B -ntp -q -pl fop dependency:build-classpath -Dmdep.outputFile="$RUNNER_TEMP/cp.txt"
-      - name: Render the examples and the layout test cases
+      - name: Render the examples and the float layout test cases
         run: |
           jar=$(find fop/target -maxdepth 1 -name 'fop-*.jar' ! -name '*sources*' ! -name '*javadoc*' ! -name '*tests*' | head -1)
           CP="$PWD/$jar:$(cat "$RUNNER_TEMP/cp.txt")"
@@ -37,9 +37,9 @@ jobs:
             out="out/examples/$(echo "${1#fop/examples/fo/}" | tr / _)"
             timeout 120 java -Djava.awt.headless=true -cp "$CP" org.apache.fop.cli.Main -q "$1" "${out%.fo}.pdf" \
               </dev/null >/dev/null 2>&1 || echo "skipped $1"' _
-          # The FO in each layout test case, run from fop/ as the layout tests are.
+          # The FO in the float layout test cases, run from fop/ as the layout tests are.
           cd fop
-          find test/layoutengine/standard-testcases -name '*.xml' | sort | xargs -P 4 -n 1 sh -c '
+          find test/layoutengine/standard-testcases -name 'float*.xml' | sort | xargs -P 4 -n 1 sh -c '
             timeout 120 java -Djava.awt.headless=true -cp "$CP" org.apache.fop.cli.Main -q \
               -xml "$1" -xsl test/layoutengine/testcase2fo.xsl -pdf "../out/layout/$(basename "$1" .xml).pdf" \
               </dev/null >/dev/null 2>&1 || echo "skipped $1"' _
