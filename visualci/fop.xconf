@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- For VisualCI: the Bengali fonts from the test resources, for visualci/bengali.fo. -->
+<fop version="1.0">
+  <renderers>
+    <renderer mime="application/pdf">
+      <fonts>
+        <font embed-url="../fop/test/resources/fonts/ttf/NotoSansBengali-Regular.ttf">
+          <font-triplet name="Noto Sans Bengali" style="normal" weight="normal"/>
+        </font>
+        <font embed-url="../fop/test/resources/fonts/ttf/Lohit-Bengali.ttf">
+          <font-triplet name="Lohit Bengali" style="normal" weight="normal"/>
+        </font>
+      </fonts>
+    </renderer>
+  </renderers>
+</fop>

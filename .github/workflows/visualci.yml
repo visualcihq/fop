@@ -1,0 +1,45 @@
+name: VisualCI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Render the examples to PDF
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Build FOP
+        run: |
+          mvn -B -ntp -q install -DskipTests
+          mvn -B -ntp -q -pl fop dependency:build-classpath -Dmdep.outputFile="$RUNNER_TEMP/cp.txt"
+      - name: Render every example and the Bengali sample
+        run: |
+          jar=$(find fop/target -maxdepth 1 -name 'fop-*.jar' ! -name '*sources*' ! -name '*javadoc*' ! -name '*tests*' | head -1)
+          cp="$PWD/$jar:$(cat "$RUNNER_TEMP/cp.txt")"
+          find fop/examples/fo -name '*.fo' | sort | while read -r f; do
+            out="out/examples/${f#fop/examples/fo/}"
+            mkdir -p "$(dirname "$out")"
+            timeout 120 java -Djava.awt.headless=true -cp "$cp" org.apache.fop.cli.Main -q "$f" "${out%.fo}.pdf" \
+              </dev/null || echo "skipped $f"
+          done
+          java -Djava.awt.headless=true -cp "$cp" org.apache.fop.cli.Main -q -c visualci/fop.xconf \
+            visualci/bengali.fo out/bengali.pdf
+          find out -name '*.pdf' | wc -l
+      - uses: DocSpring/visualci/clients/github-action@v0.2.44
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: out

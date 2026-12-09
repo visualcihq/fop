@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- For VisualCI: the strings from BengaliTestCase, set in both Bengali test fonts. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="page" page-width="210mm" page-height="297mm" margin="20mm">
+      <fo:region-body/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="page">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-family="Helvetica" font-size="12pt" space-before="12pt">Noto Sans Bengali</fo:block>
+      <fo:block font-family="Noto Sans Bengali" font-size="36pt" language="bn" script="beng">হ্যালো ওয়ার্ল্ড</fo:block>
+      <fo:block font-family="Noto Sans Bengali" font-size="36pt" language="bn" script="beng">হ্যালো ক্ত ল্ড</fo:block>
+      <fo:block font-family="Noto Sans Bengali" font-size="36pt" language="bn" script="beng">বিনামূল্যে ভাষা</fo:block>
+      <fo:block font-family="Helvetica" font-size="12pt" space-before="12pt">Lohit Bengali</fo:block>
+      <fo:block font-family="Lohit Bengali" font-size="36pt" language="bn" script="beng">হ্যালো ওয়ার্ল্ড</fo:block>
+      <fo:block font-family="Lohit Bengali" font-size="36pt" language="bn" script="beng">হ্যালো ক্ত ল্ড</fo:block>
+      <fo:block font-family="Lohit Bengali" font-size="36pt" language="bn" script="beng">বিনামূল্যে ভাষা</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>
